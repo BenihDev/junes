@@ -11,7 +11,6 @@ import sys
 import click
 
 from junes import __version__
-from junes.config import ConfigManager
 from junes.exceptions import ConfigurationError, JulesAPIError
 
 
@@ -54,6 +53,7 @@ def cli(ctx, api_key, format, verbose):
     # Get the actual API key using priority: CLI > ENV > Config
     if api_key is None:
         try:
+            from junes.config import ConfigManager
             config_manager = ConfigManager()
             actual_api_key = config_manager.get_api_key(cli_arg_key=None)
             ctx.obj["actual_api_key"] = actual_api_key
@@ -371,6 +371,7 @@ def config(ctx):
 def config_init(ctx, api_key, format):
     """Initialize configuration file."""
     try:
+        from junes.config import ConfigManager
         config_manager = ConfigManager()
         config_manager.init_config(api_key=api_key, format=format.lower())
         config_path = config_manager.config_file

@@ -5,3 +5,7 @@
 ## 2025-02-27 - Lazy Importing Format Modules in CLI
 **Learning:** Initializing heavy formatting libraries like `tabulate` at the module level heavily impacts CLI startup time, saving over 100ms when used lazily.
 **Action:** Use lazy importing (importing inside the functions that actually need the library) to defer the cost until the library is actually used, further speeding up CLI responsiveness for default formats.
+
+## 2025-02-28 - Lazy Importing Configuration Parsing in CLI
+**Learning:** Initializing configuration managers that rely on heavy parsing libraries like `tomllib` (or `tomli`) at the module level introduces significant startup latency (~20-30ms).
+**Action:** Push module imports for configuration parsing down into the specific methods where the configuration is actually read or written. This defers parsing overhead and further speeds up CLI commands like `--help`.
